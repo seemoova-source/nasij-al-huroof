@@ -1042,6 +1042,116 @@ mark { background: rgba(201,163,74,.3); color: #ffeec2; border-radius: 3px; padd
   body { background: #fff; }
   .topbar, .sidebar, .mobile-nav, .chapters-pane, .editor-toolbar, .editor-foot, .paper-wrap { display: none !important; }
 }
+
+/* ---------------- project type gate ---------------- */
+.gate {
+  position: fixed; inset: 0; z-index: 300;
+  background:
+    radial-gradient(900px 520px at 50% 0%, rgba(201,163,74,.12), transparent 62%),
+    radial-gradient(700px 500px at 8% 100%, rgba(201,163,74,.06), transparent 60%),
+    #07070a;
+  display: flex; align-items: center; justify-content: center;
+  padding: 26px 20px;
+  overflow-y: auto;
+  animation: fade .3s ease;
+}
+.gate-inner { width: min(980px, 100%); text-align: center; }
+.gate-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 26px; }
+.gate-brand .brand-mark { width: 44px; height: 44px; }
+.gate-brand .brand-name { font-family: 'NasijDisplay', serif; font-size: 24px; color: var(--gold-2); }
+.gate-brand .brand-sub { font-size: 10.5px; color: var(--dim); letter-spacing: 2px; }
+.gate-title { font-family: 'NasijDisplay', serif; font-size: 34px; color: var(--text); margin: 0 0 10px; }
+.gate-sub { font-size: 14px; color: var(--muted); max-width: 620px; margin: 0 auto 28px; line-height: 1.9; }
+.gate-foot { margin-top: 24px; font-size: 12px; color: var(--dim); }
+
+.type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.type-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.type-card {
+  text-align: right;
+  padding: 16px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(170deg, rgba(255,255,255,.035), rgba(0,0,0,.25));
+  color: var(--text);
+  display: flex; flex-direction: column; gap: 6px;
+  transition: .16s;
+}
+.type-card:hover { border-color: var(--line-2); background: rgba(201,163,74,.1); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+.type-ico { color: var(--gold); }
+.type-ico svg { width: 22px; height: 22px; }
+.type-name { font-family: 'NasijDisplay', serif; font-size: 17px; color: var(--gold-2); }
+.type-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* ---------------- children page image ---------------- */
+.page-img { margin: 0 0 22px; text-align: center; }
+.page-img.has { position: relative; }
+.page-img img { max-width: 100%; max-height: 340px; border-radius: 8px; box-shadow: 0 12px 30px rgba(60,40,10,.25); }
+.img-x {
+  position: absolute; top: 6px; inset-inline-end: 6px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(0,0,0,.55); color: #f4e6cd; border: 1px solid rgba(255,255,255,.2);
+  display: grid; place-items: center;
+}
+.img-x svg { width: 13px; height: 13px; }
+.img-empty {
+  width: 100%; padding: 26px;
+  border: 1px dashed rgba(141,111,44,.45); border-radius: 10px;
+  background: rgba(255,255,255,.18); color: #6d5a3c;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  font-size: 13.5px; cursor: pointer;
+}
+.img-empty svg { width: 17px; height: 17px; }
+.img-empty:hover { background: rgba(255,255,255,.32); }
+
+/* ---------------- poetry ---------------- */
+.paper.poetry .paper-body { text-align: center; }
+.paper.poetry .paper-body p { text-indent: 0; text-align: center; margin: 0 0 .55em; }
+.paper.poetry .paper-body p.bayt { display: flex; justify-content: center; gap: 1.6em; align-items: baseline; }
+.paper.poetry .paper-body p.bayt .sadr,
+.paper.poetry .paper-body p.bayt .ajuz { flex: 0 0 auto; }
+.paper.poetry .paper-body p.bayt::before,
+.paper.poetry .paper-body p.bayt::after { content: ''; }
+
+/* ---------------- screenplay ---------------- */
+.paper.script .paper-body { font-family: 'Amiri', 'Courier New', monospace; }
+.paper.script .paper-body p { text-indent: 0; }
+.paper.script .paper-body p.slug { font-weight: 700; text-decoration: underline; margin: 1.1em 0 .5em; }
+.paper.script .paper-body p.dlg { margin-inline-start: 2.4em; }
+.paper.script .paper-body p.trans { text-align: center; font-weight: 700; margin: 1em 0; }
+
+/* ---------------- projects list ---------------- */
+.proj-current {
+  padding: 13px 14px; border-radius: 12px; margin-bottom: 14px;
+  border: 1px solid var(--line-2);
+  background: linear-gradient(150deg, rgba(201,163,74,.14), rgba(255,255,255,.02));
+}
+.pc-kicker { font-size: 10.5px; color: var(--gold); letter-spacing: 1.2px; }
+.pc-title { font-family: 'NasijDisplay', serif; font-size: 17px; margin-top: 4px; }
+.pc-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.proj-list { display: flex; flex-direction: column; gap: 7px; }
+.proj-row { display: flex; align-items: stretch; gap: 6px; }
+.pr-main {
+  flex: 1; text-align: right; padding: 11px 13px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(255,255,255,.02); color: var(--text);
+  display: flex; flex-direction: column; gap: 3px;
+}
+.pr-main:hover { border-color: var(--line-2); background: rgba(201,163,74,.08); }
+.pr-title { font-size: 13.5px; }
+.pr-meta { font-size: 11px; color: var(--dim); }
+.pr-del {
+  width: 40px; border: 1px solid var(--line); border-radius: 10px;
+  background: transparent; color: var(--dim); display: grid; place-items: center;
+}
+.pr-del:hover { color: #e08974; border-color: rgba(185,83,63,.5); }
+.pr-del svg { width: 15px; height: 15px; }
+
+@media (max-width: 760px) {
+  .type-grid, .type-grid.compact { grid-template-columns: 1fr 1fr; }
+  .gate-title { font-size: 26px; }
+  .gate { padding: 18px 12px; align-items: flex-start; }
+  .page-img img { max-height: 220px; }
+}
 </style>
 </head>
 <body>
@@ -1214,6 +1324,86 @@ function ic(name, cls) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : '') + '>' + p + '</svg>';
 }
 
+/* ---------------- project types ---------------- */
+const TYPES = {
+  novel: {
+    first: 'الفصل الأول',
+    id: 'novel', name: 'رواية', icon: 'book', desc: 'حكاية طويلة: فصول وأجزاء وشخصيات وعالم',
+    unit: 'فصل', unitPlural: 'فصول', group: 'جزء', groupPlural: 'أجزاء',
+    goal: 500, total: 60000, counter: true, image: false, fs: 21, pdf: 'a4',
+    placeholder: 'اكتب هنا… الحكاية تبدأ من أول سطر.',
+    muse: ['ideas', 'scene', 'dialogue', 'names', 'opening'],
+  },
+  children: {
+    first: 'الصفحة الأولى',
+    id: 'children', name: 'قصة أطفال', icon: 'star', desc: 'صفحات قصيرة، صورة لكل صفحة، وكلام كبير واضح',
+    unit: 'صفحة', unitPlural: 'صفحات', group: 'باب', groupPlural: 'أبواب',
+    goal: 120, total: 2000, counter: true, image: true, fs: 26, pdf: 'square',
+    placeholder: 'جملة واحدة أو اثنتان لكل صفحة…',
+    muse: ['kids', 'scene', 'names'],
+  },
+  short: {
+    first: 'المقطع الأول',
+    id: 'short', name: 'قصة قصيرة', icon: 'feather', desc: 'مقاطع متصلة، بلا أجزاء، لحكاية تُقرأ في جلسة',
+    unit: 'مقطع', unitPlural: 'مقاطع', group: null, groupPlural: null,
+    goal: 400, total: 6000, counter: true, image: false, fs: 21, pdf: 'a4',
+    placeholder: 'ابدأ المشهد الأول…',
+    muse: ['ideas', 'scene', 'dialogue', 'opening'],
+  },
+  reflections: {
+    first: 'الخاطرة الأولى',
+    id: 'reflections', name: 'خواطر', icon: 'bulb', desc: 'نصوص قصيرة، كل خاطرة على حدة',
+    unit: 'خاطرة', unitPlural: 'خواطر', group: null, groupPlural: null,
+    goal: 300, total: 20000, counter: true, image: false, fs: 21, pdf: 'a4',
+    placeholder: 'اكتب ما تشعر به الآن…',
+    muse: ['reflections', 'opening', 'ideas'],
+  },
+  essay: {
+    first: 'القسم الأول',
+    id: 'essay', name: 'مقال', icon: 'file', desc: 'أقسام بعناوين فرعية، بلا فصول',
+    unit: 'قسم', unitPlural: 'أقسام', group: null, groupPlural: null,
+    goal: 400, total: 8000, counter: true, image: false, fs: 20, pdf: 'a4',
+    placeholder: 'مقدمة المقال…',
+    muse: ['essay', 'opening', 'ideas'],
+  },
+  screenplay: {
+    first: 'المشهد الأول',
+    id: 'screenplay', name: 'سيناريو', icon: 'layers', desc: 'مشاهد، حوار، وانتقالات بتنسيق السيناريو',
+    unit: 'مشهد', unitPlural: 'مشاهد', group: 'فصل', groupPlural: 'فصول',
+    goal: 300, total: 20000, counter: true, image: false, fs: 20, pdf: 'script',
+    placeholder: 'اكتب عنوان المشهد أولًا…',
+    muse: ['scene', 'dialogue', 'ideas'],
+  },
+  poetry: {
+    first: 'القصيدة الأولى',
+    id: 'poetry', name: 'شعر', icon: 'quote', desc: 'قصائد وشطرين، بلا عدّاد كلمات',
+    unit: 'قصيدة', unitPlural: 'قصائد', group: null, groupPlural: null,
+    goal: 0, total: 0, counter: false, image: false, fs: 23, pdf: 'a4',
+    placeholder: 'اكتب الصدر ثم | ثم العجز…',
+    muse: ['poetry', 'names'],
+  },
+  memoir: {
+    first: 'اليوم الأول',
+    id: 'memoir', name: 'مذكّرات', icon: 'clock', desc: 'أيام وسنوات، ذكريات مرتّبة',
+    unit: 'يوم', unitPlural: 'أيام', group: 'فصل', groupPlural: 'فصول',
+    goal: 400, total: 40000, counter: true, image: false, fs: 21, pdf: 'a4',
+    placeholder: 'ماذا حدث في هذا اليوم؟',
+    muse: ['memoir', 'opening', 'ideas'],
+  },
+  research: {
+    first: 'الفصل الأول',
+    id: 'research', name: 'بحث', icon: 'search', desc: 'فصول وعناوين، لغة مباشرة ومنظّمة',
+    unit: 'فصل', unitPlural: 'فصول', group: null, groupPlural: null,
+    goal: 500, total: 15000, counter: true, image: false, fs: 20, pdf: 'a4',
+    placeholder: 'ابدأ بتعريف الموضوع…',
+    muse: ['essay', 'ideas'],
+  },
+};
+
+const TYPE_ORDER = ['novel', 'children', 'short', 'reflections', 'essay', 'screenplay', 'poetry', 'memoir', 'research'];
+
+function T() { return TYPES[(D && D.project && D.project.type) || 'novel'] || TYPES.novel; }
+
 /* ---------------- data ---------------- */
 let D = null;
 const UI = {
@@ -1229,53 +1419,51 @@ const UI = {
   modal: null,
 };
 
-function defaultData() {
+function defaultData(typeId) {
+  const t = TYPES[typeId] || TYPES.novel;
   const partId = uid('pt');
   const chId = uid('ch');
   return {
-    v: 1,
-    project: { title: 'رواية بلا عنوان', author: 'حمدي خالد' },
-    parts: [{ id: partId, title: 'الجزء الأول' }],
+    v: 2,
+    project: { title: 'مشروع جديد — ' + t.name, author: 'حمدي خالد', type: t.id },
+    parts: [{ id: partId, title: t.groupPlural ? (t.group || 'الجزء') + ' الأول' : 'البداية' }],
     chapters: [{
-      id: chId, partId, title: 'الفصل الأول',
-      html: '', updated: Date.now(),
+      id: chId, partId, title: t.first || (t.unit + ' الأول'),
+      html: '', img: '', updated: Date.now(),
     }],
     characters: [],
-    places: [
-      { id: uid('pl'), name: 'المدينة القديمة', kind: 'مدينة', x: 42, y: 62, note: 'قلب الحكاية: الأسواق والأزقة والحارات الضيقة.' },
-      { id: uid('pl'), name: 'القلعة', kind: 'قلعة', x: 68, y: 34, note: 'مقرّ السلطة، وأسرار الأجيال القديمة.' },
-      { id: uid('pl'), name: 'الغابة السوداء', kind: 'غابة', x: 24, y: 42, note: 'مكان الخطر الأول، ومنه تبدأ الرحلة.' },
-      { id: uid('pl'), name: 'الميناء', kind: 'ميناء', x: 74, y: 72, note: 'بوابة الهروب، وأخبار القادمين من البحر.' },
-    ],
+    places: [],
     events: [],
     ideas: [],
-    goal: { daily: 500, total: 60000 },
+    goal: { daily: t.goal || 0, total: t.total || 0 },
     wordsByDay: {},
     theme: 'night',
-    prefs: { fontSize: 21, lastSection: 'home', lastChapter: null, lastChar: null },
+    prefs: { fontSize: t.fs || 21, lastSection: 'home', lastChapter: null, lastChar: null },
   };
 }
 
 function normalize(d) {
-  const base = defaultData();
+  const base = defaultData(d && d.project && d.project.type);
   if (!d || typeof d !== 'object') return base;
   const out = Object.assign({}, base, d);
   out.project = Object.assign({}, base.project, d.project || {});
+  if (!TYPES[out.project.type]) out.project.type = 'novel';
   out.goal = Object.assign({}, base.goal, d.goal || {});
   out.prefs = Object.assign({}, base.prefs, d.prefs || {});
   ['parts', 'chapters', 'characters', 'places', 'events', 'ideas'].forEach((k) => {
     if (!Array.isArray(out[k])) out[k] = base[k] || [];
   });
   if (!out.wordsByDay || typeof out.wordsByDay !== 'object') out.wordsByDay = {};
-  if (!out.parts.length) out.parts = [{ id: uid('pt'), title: 'الجزء الأول' }];
+  if (!out.parts.length) out.parts = [{ id: uid('pt'), title: 'البداية' }];
   if (!out.chapters.length) {
-    out.chapters = [{ id: uid('ch'), partId: out.parts[0].id, title: 'الفصل الأول', html: '', updated: Date.now() }];
+    out.chapters = [{ id: uid('ch'), partId: out.parts[0].id, title: (TYPES[out.project.type] || TYPES.novel).first, html: '', img: '', updated: Date.now() }];
   }
   out.chapters.forEach((c) => {
     if (!c.id) c.id = uid('ch');
     if (!c.partId || !out.parts.some((p) => p.id === c.partId)) c.partId = out.parts[0].id;
     if (typeof c.html !== 'string') c.html = '';
-    if (!c.title) c.title = 'فصل بلا عنوان';
+    if (typeof c.img !== 'string') c.img = '';
+    if (!c.title) c.title = 'بلا عنوان';
   });
   return out;
 }
@@ -1432,7 +1620,22 @@ const NAV_COUNTS = {
   timeline: () => D.events.length,
 };
 
+function navList() {
+  const t = T();
+  return [
+    { id: 'home', label: 'الرئيسية', icon: 'home' },
+    { id: 'chapters', label: t.unitPlural, icon: 'book' },
+    { id: 'characters', label: t.id === 'children' ? 'شخصيات القصة' : 'خزنة الشخصيات', icon: 'users' },
+    { id: 'map', label: t.id === 'children' ? 'خريطة الحكاية' : 'خريطة العالم', icon: 'map' },
+    { id: 'timeline', label: 'الخط الزمني', icon: 'timeline' },
+    { id: 'ideas', label: 'الأفكار', icon: 'bulb' },
+    { id: 'search', label: 'البحث', icon: 'search' },
+    { id: 'inspiration', label: 'الإلهام', icon: 'sparkle' },
+  ];
+}
+
 function renderNav() {
+  const NAV = navList();
   const side = $('#navList');
   if (side) {
     side.innerHTML = NAV.map((n) => {
@@ -1568,6 +1771,218 @@ document.addEventListener('keydown', (e) => {
 
 
 /* ============================================================
+   ناسج الحروف — الريشة: قلم ذهبي يتبع الكتابة
+   ============================================================ */
+(function () {
+  const S = {
+    enabled: true,
+    attached: null,
+    x: 0, y: 0, tx: 0, ty: 0,
+    alpha: 0, target: 0,
+    lastInput: 0,
+    particles: [],
+    raf: 0,
+    angle: 0.5,
+    reduced: false,
+  };
+
+  let canvas = null;
+  let ctx = null;
+  let dpr = 1;
+
+  function ensureCanvas() {
+    if (canvas) return;
+    canvas = document.createElement('canvas');
+    canvas.id = 'quillCanvas';
+    canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60;';
+    document.body.appendChild(canvas);
+    ctx = canvas.getContext('2d');
+    resize();
+    window.addEventListener('resize', resize);
+    try {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      S.reduced = mq.matches;
+      mq.addEventListener('change', (e) => { S.reduced = e.matches; });
+    } catch (e) { S.reduced = false; }
+  }
+
+  function resize() {
+    if (!canvas) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+
+  function caretPoint() {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    const range = sel.getRangeAt(0);
+    if (!S.attached || !S.attached.contains(range.startContainer)) return null;
+    const r = range.cloneRange();
+    r.collapse(true);
+    let rect = null;
+    const rects = r.getClientRects();
+    if (rects && rects.length) rect = rects[rects.length - 1];
+    if (!rect || (!rect.width && !rect.height && !rect.top)) rect = r.getBoundingClientRect();
+    if (!rect || (!rect.top && !rect.left)) return null;
+    return { x: rect.left, y: rect.top + Math.min(rect.height || 20, 26) * 0.72 };
+  }
+
+  function spawnInk() {
+    if (S.reduced) return;
+    for (let i = 0; i < 2; i++) {
+      if (S.particles.length > 36) break;
+      S.particles.push({
+        x: S.x + (Math.random() - 0.5) * 3,
+        y: S.y + (Math.random() - 0.5) * 3,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: 0.25 + Math.random() * 0.5,
+        life: 1,
+        r: 0.7 + Math.random() * 1.4,
+      });
+    }
+  }
+
+  function drawFeather(a) {
+    ctx.save();
+    ctx.translate(S.x, S.y);
+    ctx.rotate(S.angle);
+    ctx.scale(0.78, 0.78);
+    ctx.translate(2, 6);
+
+    const grad = ctx.createLinearGradient(0, -86, 0, 0);
+    grad.addColorStop(0, 'rgba(244,228,178,' + (0.95 * a) + ')');
+    grad.addColorStop(0.55, 'rgba(214,180,102,' + (0.85 * a) + ')');
+    grad.addColorStop(1, 'rgba(160,124,48,' + (0.55 * a) + ')');
+
+    // vane
+    ctx.beginPath();
+    ctx.moveTo(0, -7);
+    ctx.bezierCurveTo(-23, -22, -25, -56, -3, -86);
+    ctx.bezierCurveTo(21, -55, 17, -21, 0, -7);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(120,92,34,' + (0.55 * a) + ')';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    // barbs
+    ctx.strokeStyle = 'rgba(120,92,34,' + (0.35 * a) + ')';
+    ctx.lineWidth = 0.7;
+    for (let i = 0; i < 4; i++) {
+      const y = -22 - i * 15;
+      const w = 15 - i * 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-1.5, y);
+      ctx.lineTo(-w, y - 8);
+      ctx.moveTo(1.5, y);
+      ctx.lineTo(w, y - 8);
+      ctx.stroke();
+    }
+
+    // shaft + nib
+    ctx.beginPath();
+    ctx.moveTo(0, 2);
+    ctx.bezierCurveTo(-1, -26, -2, -58, -1, -86);
+    ctx.strokeStyle = 'rgba(248,232,186,' + (0.85 * a) + ')';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 2);
+    ctx.lineTo(0, 10);
+    ctx.strokeStyle = 'rgba(40,30,12,' + (0.75 * a) + ')';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function tick() {
+    if (!canvas) { S.raf = 0; return; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    const ease = S.reduced ? 1 : 0.3;
+    S.x += (S.tx - S.x) * ease;
+    S.y += (S.ty - S.y) * ease;
+    S.alpha += (S.target - S.alpha) * (S.reduced ? 1 : 0.22);
+
+    if (S.alpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, S.alpha);
+      ctx.shadowColor = 'rgba(233,208,138,.55)';
+      ctx.shadowBlur = 12;
+      drawFeather(1);
+      ctx.restore();
+    }
+
+    for (let i = S.particles.length - 1; i >= 0; i--) {
+      const p = S.particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.012; p.life -= 0.022;
+      if (p.life <= 0) { S.particles.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(233,208,138,' + (p.life * 0.55) + ')';
+      ctx.fill();
+    }
+
+    if (S.alpha < 0.01 && S.particles.length === 0) {
+      S.raf = 0;
+      return;
+    }
+    S.raf = requestAnimationFrame(tick);
+  }
+
+  function wake() {
+    if (!S.raf) S.raf = requestAnimationFrame(tick);
+  }
+
+  const Quill = {
+    attach(body) {
+      ensureCanvas();
+      S.attached = body;
+      if (!body) { S.target = 0; wake(); return; }
+      if (!S.enabled) return;
+      const p = caretPoint();
+      if (p) { S.x = p.x; S.y = p.y; S.tx = p.x; S.ty = p.y; }
+    },
+
+    onInput(body) {
+      if (!S.enabled || !S.attached) return;
+      ensureCanvas();
+      const p = caretPoint();
+      if (!p) return;
+      S.tx = p.x;
+      S.ty = p.y;
+      if (!S.alpha) { S.x = p.x; S.y = p.y; }
+      S.lastInput = Date.now();
+      S.target = 1;
+      spawnInk();
+      wake();
+      clearTimeout(S.hideTimer);
+      S.hideTimer = setTimeout(() => {
+        S.target = 0;
+        wake();
+      }, 1200);
+    },
+
+    setEnabled(on) {
+      S.enabled = !!on;
+      if (!S.enabled) { S.target = 0; wake(); }
+    },
+
+    isEnabled() { return S.enabled; },
+  };
+
+  window.Quill = Quill;
+})();
+
+
+/* ============================================================
    ناسج الحروف — home + chapters/editor
    ============================================================ */
 
@@ -1590,42 +2005,53 @@ function ringSVG(pct, size, stroke) {
 }
 
 function progressPct() {
-  const t = D.goal.total || 60000;
-  return clamp((totalWords() / t) * 100, 0, 100);
+  const t = T();
+  if (!t.counter || !D.goal.total) return 0;
+  return clamp((totalWords() / D.goal.total) * 100, 0, 100);
 }
 
 function excerptOf(html, n) {
   const t = htmlToText(html).replace(/\s+/g, ' ').trim();
-  if (!t) return 'لا يزال هذا الفصل فارغًا — ابدأ بالكتابة.';
+  if (!t) return 'لا يزال فارغًا — ابدأ بالكتابة.';
   return t.length > (n || 150) ? t.slice(0, n || 150) + '…' : t;
+}
+
+function lineCount(html) {
+  return String(htmlToText(html) || '').split('\n').map((s) => s.trim()).filter(Boolean).length;
 }
 
 /* ---------------- home ---------------- */
 function renderHome() {
+  const t = T();
   const words = totalWords();
   const today = wordsToday();
-  const goal = D.goal.daily || 500;
-  const todayPct = clamp((today / goal) * 100, 0, 100);
+  const goal = D.goal.daily || 0;
+  const todayPct = goal ? clamp((today / goal) * 100, 0, 100) : 0;
   const pct = progressPct();
   const last = lastChapter();
   const recent = D.chapters.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 5);
 
   return ''
     + '<div class="section-head">'
-    + '  <div><h1 class="section-title">الرئيسية</h1><div class="section-sub">' + esc(D.project.title) + ' — ' + esc(D.project.author) + '</div></div>'
+    + '  <div><h1 class="section-title">الرئيسية</h1><div class="section-sub">' + esc(D.project.title) + ' — ' + esc(D.project.author)
+    + '  <button class="btn sm ghost" data-act="type-open" style="margin-inline-start:8px;padding:2px 9px;font-size:11px">' + esc(t.name) + ' · تغيير النوع</button></div></div>'
     + '  <div class="section-actions">'
+    + '    <button class="btn" data-act="projects-open">' + ic('layers') + 'مشاريعي</button>'
     + '    <button class="btn" data-act="export-open">' + ic('download') + 'تصدير</button>'
-    + '    <button class="btn gold" data-act="new-chapter">' + ic('plus') + 'فصل جديد</button>'
+    + '    <button class="btn gold" data-act="new-chapter">' + ic('plus') + esc(t.unit) + ' جديد</button>'
     + '  </div>'
     + '</div>'
 
     + '<div class="home-grid">'
-    + '  <div class="card stat"><div class="k">كلمات الرواية</div><div class="v">' + arNum(words) + '</div>'
-    + '    <div class="foot">هدف ' + arNum(D.goal.total) + ' كلمة</div></div>'
-    + '  <div class="card stat"><div class="k">كلمات اليوم</div><div class="v">' + arNum(today) + '<small>/ ' + arNum(goal) + '</small></div>'
-    + '    <div class="goal-bar" style="margin-top:10px"><i style="width:' + todayPct + '%"></i></div></div>'
-    + '  <div class="card stat"><div class="k">الفصول</div><div class="v">' + arNum(D.chapters.length) + '</div>'
-    + '    <div class="foot">' + arNum(D.parts.length) + ' أجزاء</div></div>'
+    + '  <div class="card stat"><div class="k">' + (t.counter ? 'كلمات المشروع' : 'عدد الأسطر') + '</div><div class="v">'
+    + arNum(t.counter ? words : lineCount(D.chapters.map((c) => c.html).join('\n'))) + '</div>'
+    + '    <div class="foot">' + (t.counter ? 'هدف ' + arNum(D.goal.total) + ' كلمة' : 'قصائد حرة') + '</div></div>'
+    + '  <div class="card stat"><div class="k">' + (t.counter ? 'كلمات اليوم' : 'سطور اليوم') + '</div><div class="v">' + arNum(today)
+    + (goal ? '<small>/ ' + arNum(goal) + '</small>' : '') + '</div>'
+    + (goal ? '    <div class="goal-bar" style="margin-top:10px"><i style="width:' + todayPct + '%"></i></div>' : '')
+    + '  </div>'
+    + '  <div class="card stat"><div class="k">' + esc(t.unitPlural) + '</div><div class="v">' + arNum(D.chapters.length) + '</div>'
+    + '    <div class="foot">' + (t.groupPlural ? arNum(D.parts.length) + ' ' + esc(t.groupPlural) : esc(t.name)) + '</div></div>'
     + '  <div class="card stat"><div class="k">الشخصيات</div><div class="v">' + arNum(D.characters.length) + '</div>'
     + '    <div class="foot">' + arNum(D.places.length) + ' أماكن · ' + arNum(D.ideas.length) + ' أفكار</div></div>'
     + '</div>'
@@ -1633,14 +2059,16 @@ function renderHome() {
     + '<div class="home-cols">'
     + '  <div>'
     + '    <div class="card continue-card">'
-    + '      <div class="ring-wrap">' + ringSVG(pct) + '<div class="ring-center"><b>' + arNum(Math.round(pct)) + '٪</b><span>من الرواية</span></div></div>'
+    + (t.counter
+      ? '<div class="ring-wrap">' + ringSVG(pct) + '<div class="ring-center"><b>' + arNum(Math.round(pct)) + '٪</b><span>من المشروع</span></div></div>'
+      : '')
     + '      <div class="continue-body">'
     + '        <div class="continue-kicker">أكمل من حيث توقفت</div>'
-    + '        <div class="continue-title">' + esc(last ? last.title : 'الفصل الأول') + '</div>'
+    + '        <div class="continue-title">' + esc(last ? last.title : t.unit + ' الأول') + '</div>'
     + '        <div class="continue-text">' + esc(excerptOf(last ? last.html : '', 130)) + '</div>'
     + '        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">'
     + '          <button class="btn gold" data-act="open-chapter" data-id="' + (last ? last.id : '') + '">' + ic('edit') + 'أكمل الكتابة</button>'
-    + '          <button class="btn" data-act="nav" data-id="chapters">' + ic('book') + 'كل الفصول</button>'
+    + '          <button class="btn" data-act="nav" data-id="chapters">' + ic('book') + 'كل ' + esc(t.unitPlural) + '</button>'
     + '        </div>'
     + '      </div>'
     + '    </div>'
@@ -1653,33 +2081,39 @@ function renderHome() {
     + '          <button class="row-item" data-act="open-chapter" data-id="' + c.id + '">'
     + '            <span class="ri-num">' + arNum(i + 1) + '</span>'
     + '            <span class="ri-main"><span class="ri-title">' + esc(c.title) + '</span>'
-    + '              <span class="ri-meta">' + arNum(htmlWords(c.html)) + ' كلمة · ' + (c.updated ? fmtDate(c.updated) : '') + '</span></span>'
+    + '              <span class="ri-meta">' + (t.counter ? arNum(htmlWords(c.html)) + ' كلمة · ' : '') + (c.updated ? fmtDate(c.updated) : '') + '</span></span>'
     + '          </button>').join('') + '</div>'
     + '      </div>'
     + '    </div>'
     + '  </div>'
 
     + '  <div>'
-    + '    <div class="card card-pad">'
-    + '      <div class="card-title">الهدف اليومي</div>'
-    + '      <div class="card-note">' + (today >= goal ? 'بلغت هدف اليوم — أحسنت.' : 'باقي ' + arNum(Math.max(0, goal - today)) + ' كلمة على هدف اليوم') + '</div>'
-    + '      <div class="goal-row" style="margin-top:16px">'
-    + '        <div class="goal-meta">'
-    + '          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">'
-    + '            <span>' + arNum(today) + ' كلمة</span><span>' + arNum(Math.round(todayPct)) + '٪</span></div>'
-    + '          <div class="goal-bar"><i style="width:' + todayPct + '%"></i></div>'
-    + '          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11.5px;color:var(--dim)">'
-    + '            <span>الهدف: ' + arNum(goal) + ' كلمة يوميًا</span>'
-    + '            <button class="btn ghost sm" data-act="goal-edit" style="padding:2px 8px;font-size:11px">تعديل</button></div>'
-    + '        </div>'
-    + '      </div>'
-    + '    </div>'
+    + (t.counter && goal
+      ? '    <div class="card card-pad">'
+        + '      <div class="card-title">الهدف اليومي</div>'
+        + '      <div class="card-note">' + (today >= goal ? 'بلغت هدف اليوم — أحسنت.' : 'باقي ' + arNum(Math.max(0, goal - today)) + ' كلمة على هدف اليوم') + '</div>'
+        + '      <div class="goal-row" style="margin-top:16px">'
+        + '        <div class="goal-meta">'
+        + '          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">'
+        + '            <span>' + arNum(today) + ' كلمة</span><span>' + arNum(Math.round(todayPct)) + '٪</span></div>'
+        + '          <div class="goal-bar"><i style="width:' + todayPct + '%"></i></div>'
+        + '          <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11.5px;color:var(--dim)">'
+        + '            <span>الهدف: ' + arNum(goal) + ' كلمة يوميًا</span>'
+        + '            <button class="btn ghost sm" data-act="goal-edit" style="padding:2px 8px;font-size:11px">تعديل</button></div>'
+        + '        </div>'
+        + '      </div>'
+        + '    </div>'
+      : '    <div class="card card-pad">'
+        + '      <div class="card-title">' + esc(t.name) + '</div>'
+        + '      <div class="card-note">' + esc(t.desc) + '</div>'
+        + '      <div style="margin-top:12px"><button class="btn sm" data-act="goal-edit">إعدادات المشروع</button></div>'
+        + '    </div>')
 
     + '    <div class="card card-pad" style="margin-top:14px">'
     + '      <div class="card-title">إضافة سريعة</div>'
     + '      <div class="card-note" style="margin-bottom:12px">كل شيء يُحفظ تلقائيًا على جهازك</div>'
     + '      <div class="quick-grid">'
-    + '        <button class="quick-btn" data-act="new-chapter">' + ic('plus') + 'فصل جديد</button>'
+    + '        <button class="quick-btn" data-act="new-chapter">' + ic('plus') + esc(t.unit) + ' جديد</button>'
     + '        <button class="quick-btn" data-act="char-new">' + ic('users') + 'شخصية</button>'
     + '        <button class="quick-btn" data-act="idea-new">' + ic('bulb') + 'فكرة</button>'
     + '        <button class="quick-btn" data-act="event-new">' + ic('timeline') + 'حدث</button>'
@@ -1690,7 +2124,7 @@ function renderHome() {
     + '      <div class="card-title">المظهر</div>'
     + '      <div class="card-note" style="margin-bottom:12px">اختر ثيم مساحة العمل</div>'
     + '      <div style="display:flex;gap:8px;flex-wrap:wrap">'
-    + THEMES.map((t) => '<button class="btn sm' + (D.theme === t.id ? ' gold' : '') + '" data-act="theme" data-id="' + t.id + '">' + esc(t.name) + '</button>').join('')
+    + THEMES.map((th) => '<button class="btn sm' + (D.theme === th.id ? ' gold' : '') + '" data-act="theme" data-id="' + th.id + '">' + esc(th.name) + '</button>').join('')
     + '      </div>'
     + '    </div>'
     + '  </div>'
@@ -1698,44 +2132,70 @@ function renderHome() {
 }
 
 /* ---------------- chapters & editor ---------------- */
-function renderChapters() {
-  if (!UI.chapterId || !chapterById(UI.chapterId)) UI.chapterId = D.chapters[0].id;
-  const ch = chapterById(UI.chapterId);
-  const words = htmlWords(ch.html);
-  const idx = chapterIndex(ch);
-
-  const list = D.parts.map((p) => {
+function chapterListHTML() {
+  const t = T();
+  if (!t.group) {
+    return '<div class="part-block">'
+      + '<div class="part-head"><button class="mini" data-act="new-chapter" title="' + esc(t.unit) + ' جديد">' + ic('plus') + '</button>'
+      + '<span class="ph-name">' + esc(t.unitPlural) + '</span></div>'
+      + D.chapters.map((c, i) => chapItem(c, i)).join('')
+      + '</div>';
+  }
+  return D.parts.map((p) => {
     const list = chaptersOf(p.id);
     return '<div class="part-block">'
       + '<div class="part-head">'
-      + '<button class="mini" data-act="part-edit" data-id="' + p.id + '" title="إعدادات الجزء">' + ic('layers') + '</button>'
+      + '<button class="mini" data-act="part-edit" data-id="' + p.id + '" title="إعدادات ' + esc(t.group) + '">' + ic('layers') + '</button>'
       + '<span class="ph-name">' + esc(p.title) + '</span>'
-      + '<button class="mini" data-act="new-chapter-in" data-id="' + p.id + '" title="فصل جديد في هذا الجزء">' + ic('plus') + '</button>'
+      + '<button class="mini" data-act="new-chapter-in" data-id="' + p.id + '" title="' + esc(t.unit) + ' جديد هنا">' + ic('plus') + '</button>'
       + '</div>'
-      + list.map((c, i) => '<button class="chap-item' + (c.id === UI.chapterId ? ' active' : '') + '" data-act="open-chapter" data-id="' + c.id + '">'
-        + '<span class="ci-no">' + arNum(i + 1) + '</span>'
-        + '<span class="ci-body"><span class="ci-title">' + esc(c.title) + '</span>'
-        + '<span class="ci-words">' + arNum(htmlWords(c.html)) + ' كلمة</span></span>'
-        + '</button>').join('')
+      + list.map((c, i) => chapItem(c, i)).join('')
       + '</div>';
   }).join('');
+}
+
+function chapItem(c, i) {
+  const t = T();
+  return '<button class="chap-item' + (c.id === UI.chapterId ? ' active' : '') + '" data-act="open-chapter" data-id="' + c.id + '">'
+    + '<span class="ci-no">' + arNum(i + 1) + '</span>'
+    + '<span class="ci-body"><span class="ci-title">' + esc(c.title) + '</span>'
+    + '<span class="ci-words">' + (t.counter ? arNum(htmlWords(c.html)) + ' كلمة' : arNum(lineCount(c.html)) + ' سطر') + '</span></span>'
+    + '</button>';
+}
+
+function imageSlotHTML(ch) {
+  if (!T().image) return '';
+  return '<div class="page-img' + (ch.img ? ' has' : '') + '" id="pageImg">'
+    + (ch.img
+      ? '<img src="' + ch.img + '" alt="صورة الصفحة"><button class="img-x" data-act="img-clear" title="حذف الصورة">' + ic('x') + '</button>'
+      : '<button class="img-empty" data-act="img-pick">' + ic('pin') + '<span>أضف صورة الصفحة</span></button>')
+    + '</div>';
+}
+
+function renderChapters() {
+  if (!UI.chapterId || !chapterById(UI.chapterId)) UI.chapterId = D.chapters[0].id;
+  const t = T();
+  const ch = chapterById(UI.chapterId);
+  const words = htmlWords(ch.html);
+  const idx = chapterIndex(ch);
+  const sp = t.id === 'screenplay';
 
   return ''
     + '<div class="ws">'
     + '  <aside class="chapters-pane' + (UI.chaptersDrawer ? ' open' : '') + '">'
-    + '    <div class="pane-head"><div class="pane-title">الفصول والأجزاء</div>'
+    + '    <div class="pane-head"><div class="pane-title">' + esc(t.unitPlural) + (t.groupPlural ? ' و' + esc(t.groupPlural) : '') + '</div>'
     + '      <div style="display:flex;gap:4px">'
-    + '        <button class="icon-btn" data-act="new-part" title="جزء جديد" style="width:28px;height:28px">' + ic('layers') + '</button>'
-    + '        <button class="icon-btn" data-act="new-chapter" title="فصل جديد" style="width:28px;height:28px">' + ic('plus') + '</button>'
-    + '        <button class="icon-btn mobile-only" data-act="chapters-close" title="إغلاق" style="width:28px;height:28px">' + ic('x') + '</button>'
+    + (t.groupPlural ? '        <button class="icon-btn" data-act="new-part" title="' + esc(t.group) + ' جديد" style="width:28px;height:28px">' + ic('layers') + '</button>' : '')
+    + '        <button class="icon-btn" data-act="new-chapter" title="' + esc(t.unit) + ' جديد" style="width:28px;height:28px">' + ic('plus') + '</button>'
+    + '        <button class="icon-btn" data-act="chapters-close" title="إغلاق" style="width:28px;height:28px">' + ic('x') + '</button>'
     + '      </div></div>'
-    + '    <div class="pane-scroll">' + list + '</div>'
+    + '    <div class="pane-scroll">' + chapterListHTML() + '</div>'
     + '  </aside>'
 
     + '  <div class="editor-pane">'
     + '    <div class="editor-toolbar">'
-    + '      <button class="icon-btn tb" data-act="chapters-open" title="الفصول" style="display:none">' + ic('menu') + '</button>'
-    + '      <input class="tb-title-input" id="chapterTitle" value="' + esc(ch.title) + '" spellcheck="false" aria-label="عنوان الفصل">'
+    + '      <button class="icon-btn tb" data-act="chapters-open" title="القائمة" style="display:none">' + ic('menu') + '</button>'
+    + '      <input class="tb-title-input" id="chapterTitle" value="' + esc(ch.title) + '" spellcheck="false" aria-label="العنوان">'
     + '      <div class="tb-sep"></div>'
     + '      <button class="tb" data-cmd="formatBlock" data-val="h1" title="عنوان">H1</button>'
     + '      <button class="tb" data-cmd="formatBlock" data-val="h2" title="عنوان فرعي">H2</button>'
@@ -1752,6 +2212,12 @@ function renderChapters() {
     + '      <button class="tb" data-cmd="insertUnorderedList" title="قائمة">' + ic('list') + '</button>'
     + '      <button class="tb" data-cmd="formatBlock" data-val="blockquote" title="اقتباس">' + ic('quote') + '</button>'
     + '      <button class="tb" data-cmd="insertHorizontalRule" title="فاصل">—</button>'
+    + (sp
+      ? '      <div class="tb-sep"></div>'
+        + '      <button class="tb tb-txt" data-act="sp-insert" data-kind="slug" title="عنوان مشهد">مشهد</button>'
+        + '      <button class="tb tb-txt" data-act="sp-insert" data-kind="dlg" title="حوار">حوار</button>'
+        + '      <button class="tb tb-txt" data-act="sp-insert" data-kind="trans" title="انتقال">انتقال</button>'
+      : '')
     + '      <div class="tb-sep"></div>'
     + '      <button class="tb" data-cmd="undo" title="تراجع">' + ic('undo') + '</button>'
     + '      <button class="tb" data-cmd="redo" title="إعادة">' + ic('redo') + '</button>'
@@ -1759,23 +2225,26 @@ function renderChapters() {
     + '      <button class="tb" data-act="font-dec" title="تصغير الخط">أ−</button>'
     + '      <button class="tb" data-act="font-inc" title="تكبير الخط">أ+</button>'
     + '      <button class="tb" data-act="focus-mode" title="وضع التركيز">' + ic('focus') + '</button>'
-    + '      <button class="tb" data-act="chapter-settings" title="إعدادات الفصل">⋯</button>'
+    + '      <button class="tb" data-act="chapter-settings" title="إعدادات">⋯</button>'
     + '    </div>'
 
     + '    <div class="paper-wrap">'
-    + '      <div class="paper" id="paper" style="--paper-fs:' + (D.prefs.fontSize || 20) + 'px;--paper-fs-m:' + Math.max(16, (D.prefs.fontSize || 20) - 2) + 'px">'
+    + '      <div class="paper' + (t.id === 'poetry' ? ' poetry' : '') + (t.id === 'screenplay' ? ' script' : '') + '" id="paper" style="--paper-fs:' + (D.prefs.fontSize || t.fs || 21) + 'px;--paper-fs-m:' + Math.max(16, (D.prefs.fontSize || t.fs || 21) - 2) + 'px">'
     + '        <div class="paper-head">'
     + '          <div class="ph-title" id="paperTitle">' + esc(ch.title) + '</div>'
     + '          <div class="ph-sub">' + esc(D.project.title) + ' · ' + esc(D.project.author) + '</div>'
     + '        </div>'
-    + '        <div class="paper-body" id="paperBody" contenteditable="true" spellcheck="false" data-placeholder="اكتب هنا… الحكاية تبدأ من أول سطر.">' + ch.html + '</div>'
+    + imageSlotHTML(ch)
+    + '        <div class="paper-body" id="paperBody" contenteditable="true" spellcheck="false" data-placeholder="' + esc(t.placeholder) + '">' + ch.html + '</div>'
     + '      </div>'
     + '    </div>'
 
     + '    <div class="editor-foot">'
-    + '      <span class="chip-live">' + ic('book') + '<b>كلمات الفصل</b> <span id="footWords">' + arNum(words) + '</span></span>'
-    + '      <span class="chip-live">' + ic('target') + '<b>اليوم</b> <span id="footToday">' + arNum(wordsToday()) + '</span></span>'
-    + '      <span class="chip-live chip-hide-m">' + ic('clock') + '<b>الفصل</b> ' + arNum(idx + 1) + ' من ' + arNum(D.chapters.length) + '</span>'
+    + (t.counter
+      ? '<span class="chip-live">' + ic('book') + '<b>كلمات</b> <span id="footWords">' + arNum(words) + '</span></span>'
+        + '<span class="chip-live">' + ic('target') + '<b>اليوم</b> <span id="footToday">' + arNum(wordsToday()) + '</span></span>'
+      : '<span class="chip-live">' + ic('quote') + '<b>أسطر</b> <span id="footWords">' + arNum(lineCount(ch.html)) + '</span></span>')
+    + '      <span class="chip-live chip-hide-m">' + ic('clock') + '<b>' + esc(t.unit) + '</b> ' + arNum(idx + 1) + ' من ' + arNum(D.chapters.length) + '</span>'
     + '      <span class="grow"></span>'
     + '      <button class="btn ghost sm" data-act="export-open">' + ic('download') + 'تصدير</button>'
     + '    </div>'
@@ -1788,14 +2257,19 @@ function mountEditor() {
   if (!body) return;
   const title = $('#chapterTitle');
   const paperTitle = $('#paperTitle');
+  const t = T();
 
   body.addEventListener('input', () => {
     updateEditorCounts();
     scheduleSave();
+    if (t.id === 'poetry') queuePoetry();
+    if (window.Quill) Quill.onInput(body);
   });
 
   body.addEventListener('keyup', updateToolbarState);
   body.addEventListener('mouseup', updateToolbarState);
+  body.addEventListener('blur', () => { if (t.id === 'poetry') decoratePoetry(); });
+  body.addEventListener('focusin', (e) => { if (t.id === 'poetry') undecorate(e.target); });
 
   body.addEventListener('paste', (e) => {
     e.preventDefault();
@@ -1811,7 +2285,7 @@ function mountEditor() {
     title.addEventListener('input', () => {
       const ch = chapterById(UI.chapterId);
       if (!ch) return;
-      ch.title = title.value || 'فصل بلا عنوان';
+      ch.title = title.value || 'بلا عنوان';
       if (paperTitle) paperTitle.textContent = ch.title;
       const item = $('.chap-item.active .ci-title');
       if (item) item.textContent = ch.title;
@@ -1843,15 +2317,59 @@ function mountEditor() {
   const mobileBtn = $('.editor-toolbar [data-act="chapters-open"]');
   if (mobileBtn) mobileBtn.style.display = window.matchMedia('(max-width: 760px)').matches ? 'grid' : 'none';
 
+  if (t.id === 'poetry') decoratePoetry();
+  if (window.Quill) Quill.attach(body);
   updateEditorCounts();
+}
+
+let poetryTimer = null;
+function queuePoetry() {
+  clearTimeout(poetryTimer);
+  poetryTimer = setTimeout(() => {
+    const el = document.activeElement;
+    if (!el || !el.closest || !el.closest('#paperBody')) decoratePoetry();
+  }, 900);
+}
+
+function decoratePoetry() {
+  const body = $('#paperBody');
+  if (!body) return;
+  Array.from(body.children).forEach((p) => {
+    if (p.classList && p.classList.contains('bayt')) return;
+    const txt = p.textContent || '';
+    if (txt.indexOf('|') > -1) {
+      const i = txt.indexOf('|');
+      const sadr = txt.slice(0, i).trim();
+      const ajuz = txt.slice(i + 1).trim();
+      p.classList.add('bayt');
+      p.innerHTML = '<span class="sadr">' + esc(sadr) + '</span> <span class="ajuz">' + esc(ajuz) + '</span>';
+    } else {
+      p.classList.add('shatr');
+    }
+  });
+}
+
+function undecorate(target) {
+  const p = target && target.closest ? target.closest('.bayt') : null;
+  if (!p) return;
+  const sadr = (p.querySelector('.sadr') || {}).textContent || '';
+  const ajuz = (p.querySelector('.ajuz') || {}).textContent || '';
+  p.classList.remove('bayt');
+  p.textContent = sadr + ' | ' + ajuz;
+  const r = document.createRange();
+  r.selectNodeContents(p);
+  r.collapse(false);
+  const s = window.getSelection();
+  s.removeAllRanges();
+  s.addRange(r);
 }
 
 function updateEditorCounts() {
   const body = $('#paperBody');
   if (!body) return;
-  const w = htmlWords(body.innerHTML);
+  const t = T();
   const fw = $('#footWords');
-  if (fw) fw.textContent = arNum(w);
+  if (fw) fw.textContent = arNum(t.counter ? htmlWords(body.innerHTML) : lineCount(body.innerHTML));
   const ft = $('#footToday');
   if (ft) ft.textContent = arNum(wordsToday());
 }
@@ -1881,23 +2399,25 @@ ACTIONS['new-chapter-in'] = (el) => newChapter(el.dataset.id);
 
 function newChapter(partId) {
   commitChapter();
+  const t = T();
   const part = partId || (D.parts[0] && D.parts[0].id);
   const n = chaptersOf(part).length + 1;
-  const ch = { id: uid('ch'), partId: part, title: 'فصل ' + n, html: '', updated: Date.now() };
+  const ch = { id: uid('ch'), partId: part, title: n === 1 ? (t.first || (t.unit + ' الأول')) : ('ال' + t.unit + ' ' + arNum(n)), html: '', img: '', updated: Date.now() };
   D.chapters.push(ch);
   UI.chapterId = ch.id;
   D.prefs.lastChapter = ch.id;
   UI.section = 'chapters';
   render();
   persist('new-chapter');
-  const t = $('#chapterTitle');
-  if (t) { t.focus(); t.select(); }
+  const el = $('#chapterTitle');
+  if (el) { el.focus(); el.select(); }
 }
 
 ACTIONS['new-part'] = () => {
-  const title = prompt('اسم الجزء الجديد:', 'الجزء ' + (D.parts.length + 1));
+  const t = T();
+  const title = prompt('اسم ' + (t.group || 'القسم') + ' الجديد:', (t.group || 'قسم') + ' ' + (D.parts.length + 1));
   if (title === null) return;
-  const p = { id: uid('pt'), title: title.trim() || ('الجزء ' + (D.parts.length + 1)) };
+  const p = { id: uid('pt'), title: title.trim() || ((t.group || 'قسم') + ' ' + (D.parts.length + 1)) };
   D.parts.push(p);
   render();
   persist('new-part');
@@ -1908,14 +2428,14 @@ ACTIONS['part-edit'] = (el) => {
   const p = D.parts.find((x) => x.id === el.dataset.id);
   if (!p) return;
   openModal(''
-    + '<div class="modal-head"><div class="modal-title">إعدادات الجزء</div>'
+    + '<div class="modal-head"><div class="modal-title">إعدادات ' + esc(T().group || 'القسم') + '</div>'
     + '<button class="icon-btn" data-act="modal-close">' + ic('x') + '</button></div>'
     + '<div class="modal-body">'
-    + '  <div class="field"><label>اسم الجزء</label><input id="partName" value="' + esc(p.title) + '"></div>'
+    + '  <div class="field"><label>الاسم</label><input id="partName" value="' + esc(p.title) + '"></div>'
     + '</div>'
     + '<div class="modal-foot">'
     + '  <button class="btn gold" data-act="part-save" data-id="' + p.id + '">' + ic('check') + 'حفظ</button>'
-    + '  <button class="btn danger" data-act="part-delete" data-id="' + p.id + '">' + ic('trash') + 'حذف الجزء</button>'
+    + '  <button class="btn danger" data-act="part-delete" data-id="' + p.id + '">' + ic('trash') + 'حذف</button>'
     + '</div>');
 };
 
@@ -1931,14 +2451,14 @@ ACTIONS['part-save'] = (el) => {
 
 ACTIONS['part-delete'] = (el) => {
   const id = el.dataset.id;
-  if (D.parts.length <= 1) { toast('لا يمكن حذف الجزء الوحيد'); return; }
+  if (D.parts.length <= 1) { toast('لا يمكن حذف القسم الوحيد'); return; }
   const p = D.parts.find((x) => x.id === id);
   if (!p) return;
   const count = chaptersOf(id).length;
-  if (!confirm('حذف «' + p.title + '» و' + count + ' فصل بداخله؟')) return;
+  if (!confirm('حذف «' + p.title + '» و' + count + ' عنصر بداخله؟')) return;
   D.parts = D.parts.filter((x) => x.id !== id);
   D.chapters = D.chapters.filter((c) => c.partId !== id);
-  if (!D.chapters.length) D.chapters.push({ id: uid('ch'), partId: D.parts[0].id, title: 'الفصل الأول', html: '', updated: Date.now() });
+  if (!D.chapters.length) D.chapters.push({ id: uid('ch'), partId: D.parts[0].id, title: T().unit + ' الأول', html: '', img: '', updated: Date.now() });
   if (!chapterById(UI.chapterId)) UI.chapterId = D.chapters[0].id;
   closeModal();
   render();
@@ -1948,23 +2468,26 @@ ACTIONS['part-delete'] = (el) => {
 ACTIONS['chapter-settings'] = () => {
   const ch = chapterById(UI.chapterId);
   if (!ch) return;
+  const t = T();
   openModal(''
-    + '<div class="modal-head"><div class="modal-title">إعدادات الفصل</div>'
+    + '<div class="modal-head"><div class="modal-title">إعدادات ' + esc(t.unit) + '</div>'
     + '<button class="icon-btn" data-act="modal-close">' + ic('x') + '</button></div>'
     + '<div class="modal-body">'
-    + '  <div class="field"><label>عنوان الفصل</label><input id="setTitle" value="' + esc(ch.title) + '"></div>'
-    + '  <div class="field"><label>الجزء</label><select id="setPart">'
-    + D.parts.map((p) => '<option value="' + p.id + '"' + (p.id === ch.partId ? ' selected' : '') + '>' + esc(p.title) + '</option>').join('')
-    + '  </select></div>'
+    + '  <div class="field"><label>العنوان</label><input id="setTitle" value="' + esc(ch.title) + '"></div>'
+    + (t.groupPlural
+      ? '  <div class="field"><label>' + esc(t.group) + '</label><select id="setPart">'
+        + D.parts.map((p) => '<option value="' + p.id + '"' + (p.id === ch.partId ? ' selected' : '') + '>' + esc(p.title) + '</option>').join('')
+        + '  </select></div>'
+      : '')
     + '  <div class="field-row">'
     + '    <button class="btn" data-act="chapter-move" data-dir="-1">' + ic('chevron') + ' تحريك لأعلى</button>'
     + '    <button class="btn" data-act="chapter-move" data-dir="1">تحريك لأسفل</button>'
     + '  </div>'
-    + '  <div class="hint">عدد كلمات الفصل: ' + arNum(htmlWords(ch.html)) + ' كلمة</div>'
+    + '  <div class="hint">' + (t.counter ? 'عدد الكلمات: ' + arNum(htmlWords(ch.html)) : 'عدد الأسطر: ' + arNum(lineCount(ch.html))) + '</div>'
     + '</div>'
     + '<div class="modal-foot">'
     + '  <button class="btn gold" data-act="chapter-save">' + ic('check') + 'حفظ</button>'
-    + '  <button class="btn danger" data-act="chapter-delete">' + ic('trash') + 'حذف الفصل</button>'
+    + '  <button class="btn danger" data-act="chapter-delete">' + ic('trash') + 'حذف</button>'
     + '</div>');
 };
 
@@ -1979,21 +2502,21 @@ ACTIONS['chapter-save'] = () => {
   closeModal();
   render();
   persist('chapter-settings');
-  toast('تم تحديث الفصل');
+  toast('تم التحديث');
 };
 
 ACTIONS['chapter-move'] = (el) => {
   const dir = parseInt(el.dataset.dir, 10);
   const ch = chapterById(UI.chapterId);
   if (!ch) return;
-  const sibs = chaptersOf(ch.partId);
+  const sibs = T().groupPlural ? chaptersOf(ch.partId) : D.chapters;
   const i = sibs.findIndex((c) => c.id === ch.id);
   const j = i + dir;
   if (j < 0 || j >= sibs.length) { toast('لا يمكن التحريك أكثر'); return; }
-  const allIdx = D.chapters.indexOf(sibs[i]);
-  const otherIdx = D.chapters.indexOf(sibs[j]);
-  D.chapters[allIdx] = sibs[j];
-  D.chapters[otherIdx] = sibs[i];
+  const a = D.chapters.indexOf(sibs[i]);
+  const b = D.chapters.indexOf(sibs[j]);
+  D.chapters[a] = sibs[j];
+  D.chapters[b] = sibs[i];
   closeModal();
   render();
   persist('chapter-move');
@@ -2002,7 +2525,7 @@ ACTIONS['chapter-move'] = (el) => {
 ACTIONS['chapter-delete'] = () => {
   const ch = chapterById(UI.chapterId);
   if (!ch) return;
-  if (D.chapters.length <= 1) { toast('لا يمكن حذف الفصل الوحيد'); return; }
+  if (D.chapters.length <= 1) { toast('لا يمكن حذف العنصر الوحيد'); return; }
   if (!confirm('حذف «' + ch.title + '» نهائيًا؟')) return;
   const i = D.chapters.indexOf(ch);
   D.chapters.splice(i, 1);
@@ -2011,17 +2534,17 @@ ACTIONS['chapter-delete'] = () => {
   closeModal();
   render();
   persist('chapter-delete');
-  toast('تم حذف الفصل');
+  toast('تم الحذف');
 };
 
 ACTIONS['font-inc'] = () => {
-  D.prefs.fontSize = clamp((D.prefs.fontSize || 20) + 1, 15, 32);
+  D.prefs.fontSize = clamp((D.prefs.fontSize || 21) + 1, 15, 34);
   const p = $('#paper');
   if (p) { p.style.setProperty('--paper-fs', D.prefs.fontSize + 'px'); p.style.setProperty('--paper-fs-m', Math.max(16, D.prefs.fontSize - 2) + 'px'); }
   persist('font');
 };
 ACTIONS['font-dec'] = () => {
-  D.prefs.fontSize = clamp((D.prefs.fontSize || 20) - 1, 15, 32);
+  D.prefs.fontSize = clamp((D.prefs.fontSize || 21) - 1, 15, 34);
   const p = $('#paper');
   if (p) { p.style.setProperty('--paper-fs', D.prefs.fontSize + 'px'); p.style.setProperty('--paper-fs-m', Math.max(16, D.prefs.fontSize - 2) + 'px'); }
   persist('font');
@@ -2030,40 +2553,120 @@ ACTIONS['font-dec'] = () => {
 ACTIONS['focus-mode'] = () => {
   const app = $('.app');
   app.classList.toggle('focus');
+  if (window.Quill) Quill.setEnabled(!app.classList.contains('focus'));
   toast(app.classList.contains('focus') ? 'وضع التركيز — Esc للخروج' : 'خرجت من وضع التركيز');
 };
 
 ACTIONS['chapters-open'] = () => { UI.chaptersDrawer = true; $('.chapters-pane').classList.add('open'); };
 ACTIONS['chapters-close'] = () => { UI.chaptersDrawer = false; $('.chapters-pane').classList.remove('open'); };
 
+/* ---------------- children pages: images ---------------- */
+ACTIONS['img-pick'] = () => {
+  const ch = chapterById(UI.chapterId);
+  if (!ch) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1000;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * scale);
+        cv.height = Math.round(img.height * scale);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        ch.img = cv.toDataURL('image/jpeg', 0.82);
+        ch.updated = Date.now();
+        render();
+        persist('page-image');
+        toast('أُضيفت صورة الصفحة');
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(f);
+  };
+  input.click();
+};
+
+ACTIONS['img-clear'] = () => {
+  const ch = chapterById(UI.chapterId);
+  if (!ch) return;
+  ch.img = '';
+  render();
+  persist('page-image-clear');
+};
+
+/* ---------------- screenplay helpers ---------------- */
+ACTIONS['sp-insert'] = (el) => {
+  const body = $('#paperBody');
+  if (!body) return;
+  const kind = el.dataset.kind;
+  body.focus();
+  const html = kind === 'slug'
+    ? '<p class="slug">داخلي — المكان — نهار</p>'
+    : kind === 'dlg'
+      ? '<p class="dlg"><b>الاسم:</b> الحوار هنا…</p>'
+      : '<p class="trans">قطع إلى:</p>';
+  try { document.execCommand('insertHTML', false, html); } catch (e) { body.insertAdjacentHTML('beforeend', html); }
+  updateEditorCounts();
+  scheduleSave();
+};
+
+/* ---------------- goals / project ---------------- */
 ACTIONS['goal-edit'] = () => {
+  const t = T();
   openModal(''
-    + '<div class="modal-head"><div class="modal-title">أهداف الكتابة</div>'
+    + '<div class="modal-head"><div class="modal-title">إعدادات المشروع</div>'
     + '<button class="icon-btn" data-act="modal-close">' + ic('x') + '</button></div>'
     + '<div class="modal-body">'
-    + '  <div class="field-row">'
-    + '    <div class="field"><label>الهدف اليومي (كلمة)</label><input id="goalDaily" type="number" min="50" step="50" value="' + D.goal.daily + '"></div>'
-    + '    <div class="field"><label>هدف الرواية (كلمة)</label><input id="goalTotal" type="number" min="1000" step="1000" value="' + D.goal.total + '"></div>'
-    + '  </div>'
-    + '  <div class="field"><label>اسم الرواية</label><input id="projTitle" value="' + esc(D.project.title) + '"></div>'
+    + (t.counter
+      ? '  <div class="field-row">'
+        + '    <div class="field"><label>الهدف اليومي (كلمة)</label><input id="goalDaily" type="number" min="0" step="50" value="' + D.goal.daily + '"></div>'
+        + '    <div class="field"><label>هدف المشروع (كلمة)</label><input id="goalTotal" type="number" min="0" step="1000" value="' + D.goal.total + '"></div>'
+        + '  </div>'
+      : '')
+    + '  <div class="field"><label>اسم المشروع</label><input id="projTitle" value="' + esc(D.project.title) + '"></div>'
     + '  <div class="field"><label>اسم الكاتب</label><input id="projAuthor" value="' + esc(D.project.author) + '"></div>'
+    + '  <div class="field"><label>نوع المشروع</label><select id="projType">'
+    + TYPE_ORDER.map((id) => '<option value="' + id + '"' + (id === t.id ? ' selected' : '') + '>' + esc(TYPES[id].name) + '</option>').join('')
+    + '  </select><div class="hint">تغيير النوع يغيّر التسميات والقوالب وشكل التصدير، ولا يمسّ ما كتبته.</div></div>'
+    + '  <div class="field"><label>الريشة</label><select id="projQuill">'
+    + '    <option value="on"' + (D.prefs.quill === false ? '' : ' selected') + '>مشتغلة</option>'
+    + '    <option value="off"' + (D.prefs.quill === false ? ' selected' : '') + '>مقفولة</option>'
+    + '  </select><div class="hint">ريشة ذهبية تظهر عند الكتابة وتتبع الحروف.</div></div>'
     + '</div>'
     + '<div class="modal-foot"><button class="btn gold" data-act="goal-save">' + ic('check') + 'حفظ</button></div>');
 };
 
 ACTIONS['goal-save'] = () => {
-  const d = parseInt(($('#goalDaily') || {}).value, 10);
-  const t = parseInt(($('#goalTotal') || {}).value, 10);
+  const dEl = $('#goalDaily');
+  const tEl = $('#goalTotal');
   const pt = $('#projTitle');
   const pa = $('#projAuthor');
-  if (d > 0) D.goal.daily = d;
-  if (t > 0) D.goal.total = t;
+  const ty = $('#projType');
+  const q = $('#projQuill');
+  if (dEl) { const v = parseInt(dEl.value, 10); if (v >= 0) D.goal.daily = v; }
+  if (tEl) { const v = parseInt(tEl.value, 10); if (v >= 0) D.goal.total = v; }
   if (pt && pt.value.trim()) D.project.title = pt.value.trim();
   if (pa) D.project.author = pa.value.trim();
+  if (q) D.prefs.quill = q.value !== 'off';
+  if (ty && ty.value !== D.project.type) {
+    D.project.type = ty.value;
+    const nt = TYPES[ty.value];
+    if (nt.counter && !D.goal.daily) D.goal.daily = nt.goal;
+    if (nt.counter && !D.goal.total) D.goal.total = nt.total;
+    D.prefs.fontSize = nt.fs;
+  }
   closeModal();
   render();
   persist('goals');
-  toast('تم حفظ الأهداف');
+  if (window.Quill) Quill.setEnabled(D.prefs.quill !== false);
+  toast('تم الحفظ');
 };
 
 ACTIONS['modal-close'] = () => closeModal();
@@ -2115,7 +2718,7 @@ function renderCharacters() {
 
   return ''
     + '<div class="section-head">'
-    + '  <div><h1 class="section-title">خزنة الشخصيات</h1>'
+    + '  <div><h1 class="section-title">' + (T().id === 'children' ? 'شخصيات القصة' : 'خزنة الشخصيات') + '</h1>'
     + '    <div class="section-sub">' + arNum(D.characters.length) + ' شخصية — الاسم، الدور، الصفات والعلاقات</div></div>'
     + '  <div class="section-actions"><button class="btn gold" data-act="char-new">' + ic('plus') + 'شخصية جديدة</button></div>'
     + '</div>'
@@ -2266,7 +2869,7 @@ function renderMap() {
 
   return ''
     + '<div class="section-head">'
-    + '  <div><h1 class="section-title">خريطة العالم</h1>'
+    + '  <div><h1 class="section-title">' + (T().id === 'children' ? 'خريطة الحكاية' : 'خريطة العالم') + '</h1>'
     + '    <div class="section-sub">' + arNum(D.places.length) + ' مكان — اسحب الدبوس لتغيير موضعه</div></div>'
     + '  <div class="section-actions"><button class="btn gold" data-act="place-new">' + ic('plus') + 'مكان جديد</button></div>'
     + '</div>'
@@ -2675,7 +3278,7 @@ const MUSE = {
     ],
   },
   opening: {
-    label: 'بدايات فصل',
+    label: 'بدايات',
     icon: 'file',
     tpl: [
       'لم يكن في المدينة أحد يعرف اسمه الحقيقي، وهذا ما أنقذه مرتين.',
@@ -2683,6 +3286,68 @@ const MUSE = {
       'كل الحكايات تبدأ بمطر، إلا هذه بدأت بجفاف.',
       'لم يكن يظن أن الباب القديم سيُفتح مرة أخرى، ولا أن يده ستكون التي تفتحه.',
       'قبل أن يموت، قال جملة واحدة، ولم يفهمها أحد إلا بعد سبعة أعوام.',
+    ],
+  },
+  kids: {
+    label: 'أفكار أطفال',
+    icon: 'star',
+    tpl: [
+      'فكرة: قطّة صغيرة تبحث عن بيتها في {place}، وكل من يقابلها يعطيها سببًا جديدًا لتكمل الطريق.',
+      'فكرة: طفل يخاف من الظلام، يكتشف أن الظلام صديق يخفي النجوم حتى موعدها.',
+      'فكرة: شجرة في {place} تهمس لمن يقف تحتها، وفي كل مرة تقول شيئًا مختلفًا.',
+      'فكرة: قلم يكتب من نفسه، لكنه يكتب فقط الأشياء الجميلة التي ينساها الناس.',
+      'فكرة: قمر يهرب من السماء ليلعب مع الأطفال، ويعود قبل الفجر خوفًا من الشمس.',
+      'فكرة: صديقان مختلفان تمامًا يتعلّمان من بعضهما شيئًا واحدًا يغيّر يومهما.',
+      'فكرة: حذاء قديم يحكي عن كل الطرق التي مشاها، والطفل الذي يلبسه يقرّر أن يكمّل الحكاية.',
+    ],
+  },
+  reflections: {
+    label: 'خواطر',
+    icon: 'bulb',
+    tpl: [
+      'خاطرة: الأشياء التي لا نقولها تبقى في الغرفة، تنام معنا وتستيقظ قبلنا.',
+      'خاطرة: بعض الوجوه تعرفنا أكثر منّا، ولهذا نتجنّبها.',
+      'خاطرة: الصبر ليس انتظارًا، الصبر عمل لا يراه أحد.',
+      'خاطرة: كل بيت فيه غرفة لا يدخلها أحد، وكل قلب كذلك.',
+      'خاطرة: نتعلّم الكلام سنوات، ونتعلّم الصمت عمرًا.',
+      'خاطرة: الحنين ليس إلى المكان، الحنين إلى الشخص الذي كنّا فيه.',
+      'خاطرة: في كل وداع صغير، تدريب على وداع أكبر.',
+    ],
+  },
+  essay: {
+    label: 'زوايا مقال',
+    icon: 'file',
+    tpl: [
+      'زاوية: ابدأ بموقف شخصي صغير، ثم اسحب منه فكرة عامة تخالف الشائع.',
+      'زاوية: اعرض الرأي المقابل بأقوى صيغة، ثم فكّكه بهدوء.',
+      'زاوية: قارن بين زمنين: كيف كانت المسألة قبل عشرين سنة، وكيف صارت اليوم.',
+      'زاوية: ابدأ برقم أو إحصائية، ثم اشرح ما وراءها في سطرين.',
+      'زاوية: اسأل سؤالًا لا يستطيع أحد الإجابة عنه، ثم اقترح إجابة مؤقتة.',
+      'زاوية: اختم بجملة قصيرة تفتح بابًا للنقاش، لا بخلاصة مغلقة.',
+    ],
+  },
+  poetry: {
+    label: 'صور شعرية',
+    icon: 'quote',
+    tpl: [
+      'صورة شعرية: الليل قميصٌ مُعلّق على حبلٍ من ضوء.',
+      'صورة شعرية: الباب الذي لا يُغلق، يظلّ ينتظر يدًا تعرفها.',
+      'صورة شعرية: الغبار على المرايا يكتب سيرة من سكنوا.',
+      'صورة شعرية: صوتها حين تمرّ، يترك في الهواء أثر قدمين.',
+      'صورة شعرية: أحمل اسمي كما يُحمل مفتاح بيت هُدم.',
+      'قافية مقترحة: ـار (نهار، انتظار، جدار)، ـيل (ليل، رحيل، دليل)، ـان (زمان، مكان، حنان).',
+      'إيقاع: جرّب البحر الكامل (متفاعلن ×٣) لبيت حكائي هادئ، أو الرمل (فاعلاتن ×٣) لبيت أقرب للحديث.',
+    ],
+  },
+  memoir: {
+    label: 'ذكريات',
+    icon: 'clock',
+    tpl: [
+      'سؤال يفتح يومًا قديمًا: ما أول صوت تتذكّره من بيتكم القديم؟',
+      'اكتب المشهد كما تراه اليوم، ثم أضف سطرًا واحدًا بعين الطفل الذي كنت.',
+      'اكتب عن شيء صغير ضاع منك، ولم تعرف قيمته إلا بعد سنوات.',
+      'اكتب عن شخص لم تعد تذكر ملامحه، لكنك تذكر صوته تمامًا.',
+      'اكتب يومًا كنت فيه شجاعًا بلا أن تدري، ولم يلاحظ أحد.',
     ],
   },
 };
@@ -2696,8 +3361,7 @@ function museData() {
 }
 
 function makeSuggestion(mode) {
-  const conf = MUSE[mode];
-  if (!conf) return '';
+  const conf = MUSE[mode] || MUSE.ideas;
   const pool = conf.tpl;
   let pick = pool[Math.floor(Math.random() * pool.length)];
   if (pick === UI.museText && pool.length > 1) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
@@ -2706,7 +3370,7 @@ function makeSuggestion(mode) {
 }
 
 function renderInspiration() {
-  const modes = ['ideas', 'scene', 'dialogue', 'names', 'opening'];
+  const modes = T().muse || ['ideas', 'scene', 'dialogue'];
   return ''
     + '<div class="section-head">'
     + '  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
@@ -2804,6 +3468,167 @@ ACTIONS['theme'] = (el) => {
 };
 ACTIONS['themes-open'] = () => themeModal();
 
+/* ============================================================
+   نوع المشروع + المشاريع المحفوظة
+   ============================================================ */
+const TYPE_ICONS = { novel: 'book', children: 'star', short: 'feather', reflections: 'bulb', essay: 'file', screenplay: 'layers', poetry: 'quote', memoir: 'clock', research: 'search' };
+const ARCHIVE_KEY = 'nasij.projects.v1';
+
+function typeCardsHTML(mode) {
+  return TYPE_ORDER.map((id) => {
+    const t = TYPES[id];
+    return '<button class="type-card" data-act="' + (mode === 'gate' ? 'type-start' : 'type-set') + '" data-id="' + id + '">'
+      + '<span class="type-ico">' + ic(TYPE_ICONS[id] || 'book') + '</span>'
+      + '<span class="type-name">' + esc(t.name) + '</span>'
+      + '<span class="type-desc">' + esc(t.desc) + '</span>'
+      + '</button>';
+  }).join('');
+}
+
+function showTypeGate() {
+  closeModal();
+  const el = document.createElement('div');
+  el.className = 'gate';
+  el.id = 'typeGate';
+  el.innerHTML = ''
+    + '<div class="gate-inner">'
+    + '  <div class="gate-brand"><span class="brand-mark">' + ic('feather') + '</span>'
+    + '    <div><div class="brand-name">ناسج الحروف</div><div class="brand-sub">مساحة الكتابة</div></div></div>'
+    + '  <h1 class="gate-title">ماذا ستكتب اليوم؟</h1>'
+    + '  <p class="gate-sub">اختر النوع، ويجهّز لك البرنامج التسميات والقوالب وشكل التصدير المناسب. تقدر تغيّره في أي وقت.</p>'
+    + '  <div class="type-grid">' + typeCardsHTML('gate') + '</div>'
+    + '  <div class="gate-foot">يُحفظ كل شيء على جهازك تلقائيًا — بلا حساب ولا إعداد.</div>'
+    + '</div>';
+  document.body.appendChild(el);
+}
+
+function startWithType(id) {
+  D = defaultData(id);
+  UI.section = 'chapters';
+  UI.chapterId = D.chapters[0].id;
+  D.prefs.lastSection = 'chapters';
+  D.prefs.lastChapter = UI.chapterId;
+  const gate = $('#typeGate');
+  if (gate) gate.remove();
+  document.documentElement.setAttribute('data-theme', D.theme || 'night');
+  render();
+  persist('create');
+  startApp();
+  toast('مشروع جديد: ' + TYPES[id].name);
+}
+
+ACTIONS['type-start'] = (el) => startWithType(el.dataset.id);
+
+ACTIONS['type-open'] = () => {
+  openModal(''
+    + '<div class="modal-head"><div class="modal-title">نوع المشروع</div>'
+    + '<button class="icon-btn" data-act="modal-close">' + ic('x') + '</button></div>'
+    + '<div class="modal-body"><div class="type-grid compact">' + typeCardsHTML('modal') + '</div>'
+    + '  <div class="hint" style="margin-top:12px">تغيير النوع لا يمسّ ما كتبته؛ يغيّر التسميات والقوالب وطريقة التصدير فقط.</div></div>');
+};
+
+ACTIONS['type-set'] = (el) => {
+  const id = el.dataset.id;
+  if (!TYPES[id]) return;
+  D.project.type = id;
+  const nt = TYPES[id];
+  if (nt.counter) {
+    if (!D.goal.daily) D.goal.daily = nt.goal;
+    if (!D.goal.total) D.goal.total = nt.total;
+  }
+  D.prefs.fontSize = nt.fs;
+  closeModal();
+  render();
+  persist('type-set');
+  toast('نوع المشروع: ' + nt.name);
+};
+
+/* ---------------- projects archive ---------------- */
+function loadArchive() {
+  try {
+    const raw = localStorage.getItem(ARCHIVE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+
+function saveArchive(list) {
+  try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list)); }
+  catch (e) { toast('مساحة التخزين ممتلئة — احذف مشروعًا قديمًا'); }
+}
+
+function archiveCurrent() {
+  if (!D) return;
+  commitChapter();
+  const list = loadArchive();
+  const id = D.project.id || uid('pr');
+  D.project.id = id;
+  const entry = {
+    id,
+    title: D.project.title,
+    type: D.project.type,
+    updatedAt: Date.now(),
+    data: JSON.parse(JSON.stringify(D)),
+  };
+  const rest = list.filter((x) => x.id !== id);
+  rest.unshift(entry);
+  saveArchive(rest.slice(0, 40));
+}
+
+ACTIONS['projects-open'] = () => {
+  const list = loadArchive();
+  openModal(''
+    + '<div class="modal-head"><div class="modal-title">مشاريعي</div>'
+    + '<button class="icon-btn" data-act="modal-close">' + ic('x') + '</button></div>'
+    + '<div class="modal-body">'
+    + '  <div class="proj-current"><span class="pc-kicker">المشروع المفتوح</span>'
+    + '    <div class="pc-title">' + esc(D.project.title) + '</div>'
+    + '    <div class="pc-meta">' + esc(T().name) + ' · ' + arNum(D.chapters.length) + ' ' + esc(T().unitPlural) + '</div></div>'
+    + (list.length
+      ? '  <div class="proj-list">' + list.map((p) => '<div class="proj-row">'
+        + '<button class="pr-main" data-act="project-open" data-id="' + p.id + '">'
+        + '<span class="pr-title">' + esc(p.title) + '</span>'
+        + '<span class="pr-meta">' + esc((TYPES[p.type] || TYPES.novel).name) + ' · ' + fmtDate(p.updatedAt) + '</span></button>'
+        + '<button class="pr-del" data-act="project-delete" data-id="' + p.id + '" title="حذف">' + ic('trash') + '</button>'
+        + '</div>').join('') + '</div>'
+      : '  <div class="empty" style="padding:24px 10px">لا مشاريع أخرى محفوظة بعد.</div>')
+    + '</div>'
+    + '<div class="modal-foot"><button class="btn gold" data-act="project-new">' + ic('plus') + 'مشروع جديد</button></div>');
+};
+
+ACTIONS['project-new'] = () => {
+  archiveCurrent();
+  closeModal();
+  D = null;
+  document.querySelectorAll('.gate').forEach((g) => g.remove());
+  showTypeGate();
+};
+
+ACTIONS['project-open'] = (el) => {
+  const id = el.dataset.id;
+  const list = loadArchive();
+  const item = list.find((x) => x.id === id);
+  if (!item) return;
+  const rest = list.filter((x) => x.id !== id);
+  saveArchive(rest);
+  archiveCurrent();
+  D = normalize(item.data);
+  D.project.id = id;
+  UI.chapterId = (D.prefs.lastChapter && chapterById(D.prefs.lastChapter)) ? D.prefs.lastChapter : D.chapters[0].id;
+  UI.section = 'chapters';
+  closeModal();
+  render();
+  persist('open-project');
+  toast('فُتح: ' + D.project.title);
+};
+
+ACTIONS['project-delete'] = (el) => {
+  const id = el.dataset.id;
+  if (!confirm('حذف هذا المشروع المحفوظ نهائيًا؟')) return;
+  saveArchive(loadArchive().filter((x) => x.id !== id));
+  ACTIONS['projects-open']();
+};
+
 
 /* ============================================================
    ناسج الحروف — export, import, boot
@@ -2811,35 +3636,52 @@ ACTIONS['themes-open'] = () => themeModal();
 
 function orderedChapters() {
   const out = [];
+  if (!T().group) {
+    D.chapters.forEach((c) => out.push({ part: D.parts[0], ch: c }));
+    return out;
+  }
   D.parts.forEach((p) => chaptersOf(p.id).forEach((c) => out.push({ part: p, ch: c })));
   return out;
 }
 
-function buildDocHTML(scope) {
-  const parts = [];
-  const useAll = scope !== 'chapter';
-  const cur = chapterById(UI.chapterId);
-
-  if (!useAll && cur) {
-    parts.push('<h1 class="doc-part">' + esc(cur.title) + '</h1>');
-    parts.push(cur.html || '');
-  } else {
-    D.parts.forEach((p) => {
-      const list = chaptersOf(p.id);
-      if (!list.length) return;
-      parts.push('<h1 class="doc-part">' + esc(p.title) + '</h1>');
-      list.forEach((c) => {
-        parts.push('<h2 class="doc-chap">' + esc(c.title) + '</h2>');
-        parts.push(c.html || '');
-      });
-    });
+function docCSS() {
+  const t = T();
+  if (t.pdf === 'script') {
+    return '@page { size: A4; margin: 2.4cm 2.2cm; }'
+      + 'body { font-family: "Courier New","Amiri",monospace; direction: rtl; text-align: right; color:#1b1b1b; font-size:12pt; line-height:1.6; }'
+      + '.cover { text-align:center; margin-bottom:24pt; }'
+      + '.cover h1 { font-size:22pt; margin:0 0 6pt; } .cover .by { font-size:11pt; color:#555; }'
+      + 'h1.doc-part { font-size:15pt; text-align:center; margin:20pt 0 10pt; page-break-before:always; }'
+      + 'h2.doc-chap { font-size:12pt; font-weight:bold; margin:16pt 0 6pt; }'
+      + 'p { margin:0 0 6pt; text-indent:0; }'
+      + 'p.slug { font-weight:bold; text-decoration:underline; margin:14pt 0 6pt; }'
+      + 'p.dlg { margin:0 2.6em 6pt 0; }'
+      + 'p.trans { text-align:center; font-weight:bold; margin:12pt 0; }';
   }
-
-  return '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
-    + '<title>' + esc(D.project.title) + '</title>'
-    + '<style>'
-    + '@page { size: A4; margin: 2.2cm 2cm; }'
-    + 'body { font-family: "Amiri","Traditional Arabic","Times New Roman",serif; direction: rtl; text-align: right; color:#1d1a15; font-size:13pt; line-height:1.9; }'
+  if (t.pdf === 'square') {
+    return '@page { size: 8.5in 8.5in; margin: 0.55in; }'
+      + 'body { font-family:"Amiri","Traditional Arabic",serif; direction:rtl; text-align:center; color:#20180d; }'
+      + '.cover { text-align:center; padding-top:2.6in; }'
+      + '.cover h1 { font-size:34pt; margin:0 0 10pt; } .cover .by { font-size:14pt; color:#6b5a3e; }'
+      + '.page { page-break-after: always; text-align:center; }'
+      + '.page img { max-width:100%; max-height:4.4in; border-radius:10px; margin:0 0 14pt; }'
+      + '.page h2 { font-size:18pt; margin:0 0 10pt; color:#3a2c18; }'
+      + '.page .txt { font-size:17pt; line-height:2; }'
+      + '.page p { margin:0 0 10pt; text-indent:0; }';
+  }
+  if (t.id === 'poetry') {
+    return '@page { size: A4; margin: 2.4cm 2.2cm; }'
+      + 'body { font-family:"Amiri","Traditional Arabic",serif; direction:rtl; text-align:center; color:#1d1a15; font-size:14pt; line-height:2.3; }'
+      + '.cover { text-align:center; margin-bottom:26pt; }'
+      + '.cover h1 { font-size:26pt; margin:0 0 8pt; } .cover .by { font-size:12pt; color:#5b5347; }'
+      + 'h1.doc-part { font-size:16pt; margin:22pt 0 12pt; page-break-before:always; }'
+      + 'h2.doc-chap { font-size:15pt; margin:18pt 0 12pt; color:#3b3225; }'
+      + 'p { margin:0 0 10pt; text-indent:0; }'
+      + 'p.bayt { display:flex; justify-content:center; gap:2.2em; }'
+      + 'p.bayt .sadr, p.bayt .ajuz { flex:0 0 auto; }';
+  }
+  return '@page { size: A4; margin: 2.2cm 2cm; }'
+    + 'body { font-family:"Amiri","Traditional Arabic","Times New Roman",serif; direction:rtl; text-align:right; color:#1d1a15; font-size:13pt; line-height:1.9; }'
     + '.cover { text-align:center; margin-bottom:26pt; }'
     + '.cover h1 { font-size:26pt; margin:0 0 8pt; letter-spacing:.5pt; }'
     + '.cover .by { font-size:12pt; color:#5b5347; }'
@@ -2849,15 +3691,83 @@ function buildDocHTML(scope) {
     + 'h2.doc-chap { font-size:15pt; text-align:center; margin:16pt 0 10pt; color:#3b3225; }'
     + 'p { margin:0 0 8pt; text-indent:1.2em; text-align:justify; }'
     + 'blockquote { margin:8pt 1.4em; padding-right:10pt; border-right:2pt solid #b99a52; color:#4a4234; font-style:italic; }'
-    + 'hr { border:0; border-top:1pt solid #cbb98f; margin:14pt 12%; }'
-    + '</style></head><body>'
-    + '<div class="cover"><h1>' + esc(D.project.title) + '</h1><div class="rule"></div>'
-    + '<div class="by">' + esc(D.project.author) + '</div></div>'
-    + parts.join('\n')
+    + 'hr { border:0; border-top:1pt solid #cbb98f; margin:14pt 12%; }';
+}
+
+function buildDocHTML(scope) {
+  const t = T();
+  const cur = chapterById(UI.chapterId);
+  const useAll = scope !== 'chapter';
+  const body = [];
+
+  const cover = '<div class="cover"><h1>' + esc(D.project.title) + '</h1>'
+    + (t.pdf === 'a4' ? '<div class="rule"></div>' : '')
+    + '<div class="by">' + esc(D.project.author) + '</div></div>';
+
+  if (t.pdf === 'square') {
+    if (useAll) {
+      body.push(cover);
+      D.chapters.forEach((c) => {
+        body.push('<div class="page">'
+          + (c.img ? '<img src="' + c.img + '" alt="">' : '')
+          + '<h2>' + esc(c.title) + '</h2>'
+          + '<div class="txt">' + (c.html || '') + '</div></div>');
+      });
+    } else if (cur) {
+      body.push('<div class="page">' + (cur.img ? '<img src="' + cur.img + '" alt="">' : '')
+        + '<h2>' + esc(cur.title) + '</h2><div class="txt">' + (cur.html || '') + '</div></div>');
+    }
+  } else if (!useAll && cur) {
+    body.push(cover);
+    body.push('<h2 class="doc-chap">' + esc(cur.title) + '</h2>');
+    body.push(cur.html || '');
+  } else {
+    body.push(cover);
+    if (!t.group) {
+      D.chapters.forEach((c) => {
+        body.push('<h2 class="doc-chap">' + esc(c.title) + '</h2>');
+        body.push(c.html || '');
+      });
+    } else {
+      D.parts.forEach((p) => {
+        const list = chaptersOf(p.id);
+        if (!list.length) return;
+        body.push('<h1 class="doc-part">' + esc(p.title) + '</h1>');
+        list.forEach((c) => {
+          body.push('<h2 class="doc-chap">' + esc(c.title) + '</h2>');
+          body.push(c.html || '');
+        });
+      });
+    }
+  }
+
+  return '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
+    + '<title>' + esc(D.project.title) + '</title>'
+    + '<style>' + docCSS() + '</style></head><body>'
+    + body.join('\n')
     + '</body></html>';
 }
 
+function b64utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
 function download(name, content, mime) {
+  if (window.AndroidSaver && typeof window.AndroidSaver.save === 'function') {
+    try {
+      const res = window.AndroidSaver.save(name, b64utf8(content), mime || 'application/octet-stream');
+      if (String(res).indexOf('ok') === 0) {
+        toast('حُفظ الملف: ' + name);
+        return;
+      }
+    } catch (e) { /* fall through */ }
+  }
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -2869,12 +3779,14 @@ function download(name, content, mime) {
 }
 
 function safeName(s) {
-  return String(s || 'رواية').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return String(s || 'مشروع').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 60);
 }
 
 ACTIONS['export-open'] = () => {
   commitChapter();
+  const t = T();
   const cur = chapterById(UI.chapterId);
+  const pdfNote = t.pdf === 'square' ? 'مقاس كتاب أطفال ٨.٥ × ٨.٥ بوصة' : t.pdf === 'script' ? 'بتنسيق السيناريو' : 'اختر «حفظ كـ PDF» من نافذة الطباعة';
   openModal(''
     + '<div class="modal-head"><div class="modal-title">تصدير</div>'
     + '<button class="icon-btn" data-act="modal-close">' + ic('x') + '</button></div>'
@@ -2882,13 +3794,13 @@ ACTIONS['export-open'] = () => {
     + '  <button class="export-opt" data-act="export" data-fmt="doc">' + ic('file')
     + '    <div>Word — مستند كامل<small>يفتح في Word أو Google Docs مع التنسيق والعناوين</small></div></button>'
     + '  <button class="export-opt" data-act="export" data-fmt="pdf">' + ic('file')
-    + '    <div>PDF — طباعة / حفظ<small>اختر «حفظ كـ PDF» من نافذة الطباعة</small></div></button>'
+    + '    <div>PDF — طباعة / حفظ<small>' + pdfNote + '</small></div></button>'
     + '  <button class="export-opt" data-act="export" data-fmt="txt">' + ic('file')
-    + '    <div>نص عادي (.txt)<small>الرواية كاملة بدون تنسيق</small></div></button>'
+    + '    <div>نص عادي (.txt)<small>كل المشروع بدون تنسيق</small></div></button>'
     + '  <button class="export-opt" data-act="export" data-fmt="chapter">' + ic('book')
-    + '    <div>الفصل الحالي فقط<small>' + esc(cur ? cur.title : '—') + '</small></div></button>'
+    + '    <div>' + esc(t.unit) + ' الحالي فقط<small>' + esc(cur ? cur.title : '—') + '</small></div></button>'
     + '  <button class="export-opt" data-act="export" data-fmt="backup">' + ic('save')
-    + '    <div>نسخة احتياطية (.json)<small>كل شيء: الفصول والشخصيات والخريطة والأفكار</small></div></button>'
+    + '    <div>نسخة احتياطية (.json)<small>كل شيء: النصوص والشخصيات والخريطة والأفكار</small></div></button>'
     + '  <button class="export-opt" data-act="import-backup">' + ic('refresh')
     + '    <div>استعادة من نسخة احتياطية<small>يفتح ملف .json حُفظ من البرنامج</small></div></button>'
     + '  <input type="file" id="importFile" accept=".json,application/json" style="display:none">'
@@ -2900,24 +3812,25 @@ ACTIONS['export'] = (el) => {
   const fmt = el.dataset.fmt;
   const name = safeName(D.project.title);
   if (fmt === 'doc') {
-    const html = buildDocHTML('all');
-    download(name + '.doc', '\ufeff' + html, 'application/msword');
+    download(name + '.doc', '\ufeff' + buildDocHTML('all'), 'application/msword');
     closeModal();
     toast('تم تصدير ملف Word');
     return;
   }
   if (fmt === 'txt') {
-    const text = orderedChapters().map((o) => '— ' + o.part.title + ' —\n\n' + o.ch.title + '\n\n' + htmlToText(o.ch.html).replace(/\n{2,}/g, '\n\n').trim()).join('\n\n\n');
+    const text = orderedChapters().map((o) => {
+      const head = T().group ? '— ' + o.part.title + ' —\n\n' : '';
+      return head + o.ch.title + '\n\n' + htmlToText(o.ch.html).replace(/\n{2,}/g, '\n\n').trim();
+    }).join('\n\n\n');
     download(name + '.txt', D.project.title + '\n' + D.project.author + '\n\n\n' + text, 'text/plain;charset=utf-8');
     closeModal();
     toast('تم تصدير ملف نصي');
     return;
   }
   if (fmt === 'chapter') {
-    const html = buildDocHTML('chapter');
-    download(name + ' - ' + safeName((chapterById(UI.chapterId) || {}).title || 'فصل') + '.doc', '\ufeff' + html, 'application/msword');
+    download(name + ' - ' + safeName((chapterById(UI.chapterId) || {}).title || T().unit) + '.doc', '\ufeff' + buildDocHTML('chapter'), 'application/msword');
     closeModal();
-    toast('تم تصدير الفصل');
+    toast('تم تصدير ' + T().unit);
     return;
   }
   if (fmt === 'backup') {
@@ -2973,6 +3886,7 @@ document.addEventListener('change', (e) => {
       const data = JSON.parse(String(reader.result));
       if (!data || !Array.isArray(data.chapters)) throw new Error('bad');
       if (!confirm('استعادة النسخة الاحتياطية؟ سيُستبدل العمل الحالي.')) return;
+      archiveCurrent();
       D = normalize(data);
       UI.chapterId = D.chapters[0].id;
       UI.section = 'home';
@@ -2991,29 +3905,37 @@ document.addEventListener('change', (e) => {
    boot
    ============================================================ */
 async function boot() {
-  D = loadLocal();
-  if (!D) {
+  let loaded = loadLocal();
+  if (!loaded) {
     const snap = await idbGet('latest');
-    if (snap && Array.isArray(snap.chapters)) D = normalize(snap);
+    if (snap && Array.isArray(snap.chapters)) loaded = normalize(snap);
   }
-  const fresh = !D;
-  if (!D) D = defaultData();
+  if (!loaded) {
+    D = null;
+    showTypeGate();
+    return;
+  }
+  D = loaded;
+  startApp();
+}
 
+function startApp() {
   UI.chapterId = (D.prefs.lastChapter && chapterById(D.prefs.lastChapter)) ? D.prefs.lastChapter : D.chapters[0].id;
-  UI.section = fresh ? 'chapters' : (D.prefs.lastSection || 'home');
+  UI.section = D.prefs.lastSection || 'home';
   if (!['home', 'chapters', 'characters', 'map', 'timeline', 'ideas', 'search', 'inspiration'].includes(UI.section)) UI.section = 'home';
   D.prefs.lastSection = UI.section;
   D.prefs.lastChapter = UI.chapterId;
 
   document.documentElement.setAttribute('data-theme', D.theme || 'night');
   render();
-  if (fresh) persist('boot');
+  if (window.Quill) Quill.setEnabled(D.prefs.quill !== false);
 
-  // top bar wiring
   const pt = $('#projectTitle');
   if (pt) {
+    pt.value = D.project.title;
     pt.addEventListener('input', () => {
-      D.project.title = pt.value || 'رواية بلا عنوان';
+      if (!D) return;
+      D.project.title = pt.value || 'مشروع جديد';
       const ph = $('.ph-sub');
       if (ph) ph.textContent = D.project.title + ' · ' + D.project.author;
       scheduleSave();
@@ -3029,25 +3951,18 @@ async function boot() {
       }
     });
     si.addEventListener('focus', () => {
-      if (UI.section !== 'search') { UI.searchQuery = si.value; go('search'); setTimeout(() => { const b = $('#bigSearch'); if (b) { b.value = UI.searchQuery; b.focus(); paintResults(); } }, 80); }
+      if (UI.section !== 'search') {
+        UI.searchQuery = si.value;
+        go('search');
+        setTimeout(() => { const b = $('#bigSearch'); if (b) { b.value = UI.searchQuery; b.focus(); paintResults(); } }, 80);
+      }
     });
   }
 
-  // save on leaving
   const flush = () => { commitChapter(); persist('flush'); };
   window.addEventListener('pagehide', flush);
   window.addEventListener('beforeunload', flush);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
-
-  // keep data fresh if another tab writes
-  window.addEventListener('storage', (e) => {
-    if (e.key === LS_KEY && e.newValue) {
-      try {
-        const incoming = JSON.parse(e.newValue);
-        if (incoming.savedAt && incoming.savedAt > lastSavedAt) { /* another tab saved; ignore to avoid clobbering */ }
-      } catch (err) { /* noop */ }
-    }
-  });
 }
 
 document.addEventListener('DOMContentLoaded', boot);
